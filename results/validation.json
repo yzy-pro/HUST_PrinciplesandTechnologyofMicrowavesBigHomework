@@ -1,0 +1,58 @@
+{
+  "rect": {
+    "max_power_residual": 0.0014175705085187618,
+    "max_reflected_power": 3.753755940928963e-11,
+    "max_reflection_db": -104.25533967450805,
+    "min_transmitted_power": 0.9985824294893497,
+    "center_transmitted_power": 0.9988388204402555,
+    "center_reflected_power": 3.362144187994243e-14,
+    "center_transmission_channels": [
+      0.9988388204402553
+    ],
+    "center_reflection_channels": [
+      3.362144187994243e-14
+    ],
+    "center_phase_error_deg": -0.24183610947270043,
+    "samples": 1001,
+    "ez_l2_ratio": 3.3834061289067536e-08,
+    "hz_l2_ratio": 0.6649272827888119
+  },
+  "circle": {
+    "max_power_residual": 6.910426076034426e-06,
+    "max_reflected_power": 2.9858005346859096e-10,
+    "max_reflection_db": -95.24939208526166,
+    "min_transmitted_power": 0.9999930895154396,
+    "center_transmitted_power": 0.9999946089122265,
+    "center_reflected_power": 1.366690510555969e-10,
+    "center_transmission_channels": [
+      0.9999919622459003,
+      2.6466663261957595e-06
+    ],
+    "center_reflection_channels": [
+      1.257876051763731e-10,
+      1.088144587922376e-11
+    ],
+    "center_phase_error_deg": -0.1471205453993308,
+    "samples": 1001,
+    "ez_l2_ratio": 5.001680519366547e-07,
+    "hz_l2_ratio": 0.8771049119046602
+  },
+  "coax": {
+    "max_power_residual": 1.7574073705173276e-05,
+    "max_reflected_power": 6.58045179943676e-08,
+    "max_reflection_db": -71.81744287652558,
+    "min_transmitted_power": 0.9999823898703893,
+    "center_transmitted_power": 0.9999888182559927,
+    "center_reflected_power": 1.3336804915804026e-08,
+    "center_transmission_channels": [
+      0.9999888182559927
+    ],
+    "center_reflection_channels": [
+      1.333680491580403e-08
+    ],
+    "center_phase_error_deg": -0.050143017784163094,
+    "samples": 1001,
+    "ez_l2_ratio": 0.00010517324650797198,
+    "hz_l2_ratio": 6.362113917850292e-05
+  }
+}

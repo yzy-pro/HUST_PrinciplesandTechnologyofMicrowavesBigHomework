@@ -1,0 +1,12 @@
+ParaControl_AMD64-1xN @ hustlyrm:  =================================================================
+                                   Events - Cropping Matrices
+                                   -----------------------------------------------------------------
+                                   {32088} >2026-11-18 06:22:27.00181< Event :  Started SV-cropping
+                                   {32088} >2026-11-18 06:22:27.00185< Event :  Finished SV-cropping
+                                   =================================================================
+ParaControl_AMD64-1xN @ hustlyrm:  ==============================================================================================
+                                   6619.00 ms |          | SV-crop-all | Outside MCalcResultIdentification | 26.03 MB | 0.0000 MB
+                                   6620.00 ms |  --> 3rd | SV-crop-all |                        All meshes | 26.17 MB | 0.1393 MB
+                                   6622.00 ms | --> peak | SV-crop-all |                        All meshes | 26.17 MB | 0.0082 MB
+                                   6622.00 ms |  --> 2nd | SV-crop-all | Outside MCalcResultIdentification | 26.17 MB | 0.0000 MB
+                                   ==============================================================================================

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CSTAuxiliaryGeometry version="20170928" creator="modeler">
+  <Objects>
+    <Object name="Ports\port1" id="2">
+      <LineSet points="0 0 0 22.8600006 0 0 22.8600006 10.1599998 0 0 10.1599998 0 0 0 0" stripped="1" material="$PortMaterial$" text="1" short="1"/>
+    </Object>
+    <Object name="Ports\port2" id="3">
+      <LineSet points="0 0 60 22.8600006 0 60 22.8600006 10.1599998 60 0 10.1599998 60 0 0 60" stripped="1" material="$PortMaterial$" text="2" short="2"/>
+    </Object>
+  </Objects>
+  <Materials/>
+  <Groups/>
+</CSTAuxiliaryGeometry>

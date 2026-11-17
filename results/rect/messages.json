@@ -1,0 +1,90 @@
+[
+  {
+    "text": "Using 8 threads for parallelized CAD processing",
+    "type": "INFO"
+  },
+  {
+    "text": "Starting adaptive port meshing.",
+    "type": "INFO"
+  },
+  {
+    "text": "Mode calculation for port 1:",
+    "type": "INFO"
+  },
+  {
+    "text": "Using 8 threads for parallelized CAD processing",
+    "type": "INFO"
+  },
+  {
+    "text": "Using Generalized port mode solver.",
+    "type": "INFO"
+  },
+  {
+    "text": "Automatically activated electric shielding for port 1.",
+    "type": "INFO"
+  },
+  {
+    "text": "Pass 1 successfully completed.",
+    "type": "INFO"
+  },
+  {
+    "text": "Mode calculation for port 2:",
+    "type": "INFO"
+  },
+  {
+    "text": "Using 8 threads for parallelized CAD processing",
+    "type": "INFO"
+  },
+  {
+    "text": "Using Generalized port mode solver.",
+    "type": "INFO"
+  },
+  {
+    "text": "Automatically activated electric shielding for port 2.",
+    "type": "INFO"
+  },
+  {
+    "text": "Pass 1 successfully completed.",
+    "type": "INFO"
+  },
+  {
+    "text": "Adaptive port meshing finished.",
+    "type": "INFO"
+  },
+  {
+    "text": "Using 8 threads for parallelized CAD processing",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix computation (PBA)\n    [Perfect Boundary Approximation (PBA), version: default]\n    [Matrixcalc GPU acceleration: off (by user)]",
+    "type": "INFO"
+  },
+  {
+    "text": "Using Generalized port mode solver.",
+    "type": "INFO"
+  },
+  {
+    "text": "Automatically activated electric shielding for port 1, 2.",
+    "type": "INFO"
+  },
+  {
+    "text": "Solver Settings:\nExcited port mode: 1 (1) \n[Frequency domain results normalized to default signal]\nExcitation duration: 1.77727437e+000 ns \nSteady state accuracy limit: -40 dB \nMaximum number of time steps: 23566 \nTime step width:\n     without subcycles: 1.508333894e-003 ns\n     used: 1.508333894e-003 ns\nNumber of threads used: 3",
+    "type": "INFO"
+  },
+  {
+    "text": "Steady state energy criterion met, solver finished successfully.",
+    "type": "INFO"
+  },
+  {
+    "text": "Successfully finished Secondary Quantity Evaluation.",
+    "type": "INFO"
+  },
+  {
+    "text": "Successfully finished Secondary Quantity Evaluation.",
+    "type": "INFO"
+  },
+  {
+    "text": "Creating parametric 1D results for Run ID 1",
+    "type": "INFO"
+  }
+]

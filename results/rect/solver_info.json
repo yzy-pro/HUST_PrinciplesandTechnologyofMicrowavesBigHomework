@@ -1,0 +1,40 @@
+{
+  "model": {
+    "name": "Rect_TE10_TD",
+    "parameters": {
+      "a": 22.86,
+      "b": 10.16,
+      "L": 60
+    },
+    "band": [
+      8,
+      12
+    ],
+    "frequency": 10,
+    "modes": 1
+  },
+  "elapsed_seconds": 36.98399999999947,
+  "mesh_cells": 26572,
+  "ports": [
+    {
+      "port": 1,
+      "mode": 1,
+      "type": "TE",
+      "frequency_ghz": 10.0,
+      "cutoff_ghz": 6.554755471057155,
+      "beta": 158.19697433978874,
+      "wave_impedance_ohm": 499.10453760999275,
+      "line_impedance_ohm": 0.0
+    },
+    {
+      "port": 2,
+      "mode": 1,
+      "type": "TE",
+      "frequency_ghz": 10.0,
+      "cutoff_ghz": 6.554755471061668,
+      "beta": 158.19697433970666,
+      "wave_impedance_ohm": 499.10453760999275,
+      "line_impedance_ohm": 0.0
+    }
+  ]
+}

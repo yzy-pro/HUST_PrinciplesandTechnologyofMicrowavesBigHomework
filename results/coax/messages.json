@@ -1,0 +1,238 @@
+[
+  {
+    "text": "Using 8 threads for parallelized CAD processing",
+    "type": "INFO"
+  },
+  {
+    "text": "Starting adaptive port meshing.",
+    "type": "INFO"
+  },
+  {
+    "text": "Mode calculation for port 1:",
+    "type": "INFO"
+  },
+  {
+    "text": "Using 8 threads for parallelized CAD processing",
+    "type": "INFO"
+  },
+  {
+    "text": "Using Generalized port mode solver.",
+    "type": "INFO"
+  },
+  {
+    "text": "Pass 1 successfully completed.",
+    "type": "INFO"
+  },
+  {
+    "text": "Using 8 threads for parallelized CAD processing",
+    "type": "INFO"
+  },
+  {
+    "text": "Pass 2 successfully completed. Delta (Line Imp.): 0.02%",
+    "type": "INFO"
+  },
+  {
+    "text": "Using 8 threads for parallelized CAD processing",
+    "type": "INFO"
+  },
+  {
+    "text": "Pass 3 successfully completed. Delta (Line Imp.): 0.00%",
+    "type": "INFO"
+  },
+  {
+    "text": "Mode calculation for port 2:",
+    "type": "INFO"
+  },
+  {
+    "text": "Using 8 threads for parallelized CAD processing",
+    "type": "INFO"
+  },
+  {
+    "text": "Using Generalized port mode solver.",
+    "type": "INFO"
+  },
+  {
+    "text": "Pass 1 successfully completed.",
+    "type": "INFO"
+  },
+  {
+    "text": "Using 8 threads for parallelized CAD processing",
+    "type": "INFO"
+  },
+  {
+    "text": "Pass 2 successfully completed. Delta (Line Imp.): 0.02%",
+    "type": "INFO"
+  },
+  {
+    "text": "Using 8 threads for parallelized CAD processing",
+    "type": "INFO"
+  },
+  {
+    "text": "Pass 3 successfully completed. Delta (Line Imp.): 0.00%",
+    "type": "INFO"
+  },
+  {
+    "text": "Adaptive port meshing finished.",
+    "type": "INFO"
+  },
+  {
+    "text": "Using 8 threads for parallelized CAD processing",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix computation (PBA)\n    [Perfect Boundary Approximation (PBA), version: default]\n    [Matrixcalc GPU acceleration: off (by user)]",
+    "type": "INFO"
+  },
+  {
+    "text": "2026-11-18 06:31:03   current system memory usage reached 85% (14 GB)",
+    "type": "WARNING"
+  },
+  {
+    "text": "2026-11-18 06:31:12   current system memory usage reached 85% (14 GB)",
+    "type": "WARNING"
+  },
+  {
+    "text": "2026-11-18 06:31:16   current system memory usage reached 90% (15 GB)",
+    "type": "WARNING"
+  },
+  {
+    "text": "2026-11-18 06:31:17   current system memory usage reached 90% (15 GB)",
+    "type": "WARNING"
+  },
+  {
+    "text": "2026-11-18 06:31:18   current system memory usage reached 90% (15 GB)",
+    "type": "WARNING"
+  },
+  {
+    "text": "2026-11-18 06:31:20   current system memory usage reached 95% (16 GB)",
+    "type": "WARNING"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN023\" due to tight memory\n    1. delay by 10 s, summarized: 10 s\n    Estimated memory consumption: 0.209318 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 1.30457 GB (0.978429 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN000\" due to tight memory\n    1. delay by 10 s, summarized: 10 s\n    Estimated memory consumption: 0.209318 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 1.29031 GB (0.967729 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN012\" due to tight memory\n    1. delay by 10 s, summarized: 10 s\n    Estimated memory consumption: 0.209053 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 1.22318 GB (0.917385 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN006\" due to tight memory\n    1. delay by 10 s, summarized: 10 s\n    Estimated memory consumption: 0.209053 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 1.19793 GB (0.898446 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "2026-11-18 06:31:31   current system memory usage reached 95% (16 GB)",
+    "type": "WARNING"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN023\" due to tight memory\n    2. delay by 10 s, summarized: 20 s\n    Estimated memory consumption: 0.209318 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.89951 GB (0.683628 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN000\" due to tight memory\n    2. delay by 10 s, summarized: 20 s\n    Estimated memory consumption: 0.209318 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.900301 GB (0.684229 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN012\" due to tight memory\n    2. delay by 10 s, summarized: 20 s\n    Estimated memory consumption: 0.209053 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.977428 GB (0.742846 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN006\" due to tight memory\n    2. delay by 10 s, summarized: 20 s\n    Estimated memory consumption: 0.209053 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.972042 GB (0.738752 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN023\" due to tight memory\n    3. delay by 10 s, summarized: 30 s\n    Estimated memory consumption: 0.209318 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.80846 GB (0.622514 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN000\" due to tight memory\n    3. delay by 10 s, summarized: 30 s\n    Estimated memory consumption: 0.209318 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.808468 GB (0.622521 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN012\" due to tight memory\n    3. delay by 10 s, summarized: 30 s\n    Estimated memory consumption: 0.209053 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.805212 GB (0.620013 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN006\" due to tight memory\n    3. delay by 10 s, summarized: 30 s\n    Estimated memory consumption: 0.209053 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.811487 GB (0.624845 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN023\" due to tight memory\n    4. delay by 10 s, summarized: 40 s\n    Estimated memory consumption: 0.209318 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.887644 GB (0.692362 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN000\" due to tight memory\n    4. delay by 10 s, summarized: 40 s\n    Estimated memory consumption: 0.209318 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.887718 GB (0.69242 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN012\" due to tight memory\n    4. delay by 10 s, summarized: 40 s\n    Estimated memory consumption: 0.209053 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.887394 GB (0.692168 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN006\" due to tight memory\n    4. delay by 10 s, summarized: 40 s\n    Estimated memory consumption: 0.209053 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.87443 GB (0.682056 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN023\" due to tight memory\n    5. delay by 10 s, summarized: 50 s\n    Estimated memory consumption: 0.209318 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.872288 GB (0.689108 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN000\" due to tight memory\n    5. delay by 10 s, summarized: 50 s\n    Estimated memory consumption: 0.209318 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.871633 GB (0.68859 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN012\" due to tight memory\n    5. delay by 10 s, summarized: 50 s\n    Estimated memory consumption: 0.209053 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.874177 GB (0.690599 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Matrix calculation start delayed on node \"1xN006\" due to tight memory\n    5. delay by 10 s, summarized: 50 s\n    Estimated memory consumption: 0.209053 GB\n    Physical memory installed: 16.8907 GB\n    Available physical memory: 0.854979 GB (0.675433 GB)\n    Memory is tight because machine has only left a small portion of its available RAM",
+    "type": "INFO"
+  },
+  {
+    "text": "Starting matrix calculation on node \"1xN023\" after 5 delays (50 seconds).",
+    "type": "INFO"
+  },
+  {
+    "text": "Starting matrix calculation on node \"1xN000\" after 5 delays (50 seconds).",
+    "type": "INFO"
+  },
+  {
+    "text": "Starting matrix calculation on node \"1xN012\" after 5 delays (50 seconds).",
+    "type": "INFO"
+  },
+  {
+    "text": "Starting matrix calculation on node \"1xN006\" after 5 delays (50 seconds).",
+    "type": "INFO"
+  },
+  {
+    "text": "Using Generalized port mode solver.",
+    "type": "INFO"
+  },
+  {
+    "text": "Solver Settings:\nExcited port mode: 1 (1) \n[Frequency domain results normalized to default signal]\nExcitation duration: 1.77727437e+000 ns \nSteady state accuracy limit: -40 dB \nMaximum number of time steps: 355671 \nTime step width:\n     without subcycles: 9.993904278e-005 ns\n     used: 9.993904278e-005 ns\nNumber of threads used: 3",
+    "type": "INFO"
+  },
+  {
+    "text": "Steady state energy criterion met, solver finished successfully.",
+    "type": "INFO"
+  },
+  {
+    "text": "Successfully finished Secondary Quantity Evaluation.",
+    "type": "INFO"
+  },
+  {
+    "text": "Successfully finished Secondary Quantity Evaluation.",
+    "type": "INFO"
+  },
+  {
+    "text": "Creating parametric 1D results for Run ID 1",
+    "type": "INFO"
+  },
+  {
+    "text": "7 warnings occurred.",
+    "type": "WARNING"
+  }
+]

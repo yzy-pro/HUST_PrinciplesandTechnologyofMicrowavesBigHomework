@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CSTAuxiliaryGeometry version="20170928">
+  <Objects>
+    <Object name="Components\guide:vacuum" id="1"/>
+  </Objects>
+  <Materials/>
+  <Groups>
+    <Group name="Group [boundary]Low^X" ID="1"/>
+    <Group name="Isolators" ID="1">
+      <Item name="Components\guide:vacuum" id="1"/>
+    </Group>
+  </Groups>
+</CSTAuxiliaryGeometry>

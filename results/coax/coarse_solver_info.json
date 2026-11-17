@@ -1,0 +1,40 @@
+{
+  "model": {
+    "name": "Coax_TEM_TD",
+    "parameters": {
+      "ri": 1,
+      "ro": 2.3,
+      "L": 30
+    },
+    "band": [
+      1,
+      5
+    ],
+    "frequency": 3,
+    "modes": 1
+  },
+  "elapsed_seconds": 55.65599999999995,
+  "mesh_cells": 1280,
+  "ports": [
+    {
+      "port": 1,
+      "mode": 1,
+      "type": "TEM",
+      "frequency_ghz": 3.0,
+      "cutoff_ghz": 0.0,
+      "beta": 62.875316553134354,
+      "wave_impedance_ohm": 376.7305024861428,
+      "line_impedance_ohm": 50.39456367218013
+    },
+    {
+      "port": 2,
+      "mode": 1,
+      "type": "TEM",
+      "frequency_ghz": 3.0,
+      "cutoff_ghz": 0.0,
+      "beta": 62.87531655312797,
+      "wave_impedance_ohm": 376.73050248618006,
+      "line_impedance_ohm": 50.394563670745484
+    }
+  ]
+}

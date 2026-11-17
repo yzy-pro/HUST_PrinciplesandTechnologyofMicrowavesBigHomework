@@ -1,0 +1,9 @@
+scripts/__pycache__/
+/report.aux
+/report.log
+/report.out
+/report.toc
+/report.synctex.gz
+simulations/**/Temp/
+simulations/**/ModelCache/
+simulations/**/*.lok

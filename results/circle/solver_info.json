@@ -1,0 +1,59 @@
+{
+  "model": {
+    "name": "Circle_TE11_TD",
+    "parameters": {
+      "R": 10,
+      "L": 40
+    },
+    "band": [
+      9.5,
+      10.5
+    ],
+    "frequency": 10,
+    "modes": 2
+  },
+  "elapsed_seconds": 70.78099999999995,
+  "mesh_cells": 83248,
+  "ports": [
+    {
+      "port": 1,
+      "mode": 1,
+      "type": "TE",
+      "frequency_ghz": 10.0,
+      "cutoff_ghz": 8.78400631308545,
+      "beta": 100.15892172280924,
+      "wave_impedance_ohm": 788.3155438879613,
+      "line_impedance_ohm": 0.0
+    },
+    {
+      "port": 1,
+      "mode": 2,
+      "type": "TE",
+      "frequency_ghz": 10.0,
+      "cutoff_ghz": 8.784012206758122,
+      "beta": 100.1586947065647,
+      "wave_impedance_ohm": 788.3173296288488,
+      "line_impedance_ohm": 0.0
+    },
+    {
+      "port": 2,
+      "mode": 1,
+      "type": "TE",
+      "frequency_ghz": 10.0,
+      "cutoff_ghz": 8.784006313179288,
+      "beta": 100.15892171919488,
+      "wave_impedance_ohm": 788.3155425142834,
+      "line_impedance_ohm": 0.0
+    },
+    {
+      "port": 2,
+      "mode": 2,
+      "type": "TE",
+      "frequency_ghz": 10.0,
+      "cutoff_ghz": 8.784012206776852,
+      "beta": 100.15869470584316,
+      "wave_impedance_ohm": 788.3173297462184,
+      "line_impedance_ohm": 0.0
+    }
+  ]
+}

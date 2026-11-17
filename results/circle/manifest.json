@@ -1,0 +1,110 @@
+[
+  {
+    "path": "1D Results\\Balance\\Balance [1(1)]",
+    "file": "1D_Results_Balance_Balance__1_1__.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": ""
+  },
+  {
+    "path": "1D Results\\Energy\\Energy [1(1)]",
+    "file": "1D_Results_Energy_Energy__1_1__.csv",
+    "xlabel": "Time / ns",
+    "ylabel": "dB"
+  },
+  {
+    "path": "1D Results\\Port Information\\Gamma\\1(1)",
+    "file": "1D_Results_Port_Information_Gamma_1_1_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": "Propagation Constant / 1/m"
+  },
+  {
+    "path": "1D Results\\Port Information\\Gamma\\1(2)",
+    "file": "1D_Results_Port_Information_Gamma_1_2_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": "Propagation Constant / 1/m"
+  },
+  {
+    "path": "1D Results\\Port Information\\Gamma\\2(1)",
+    "file": "1D_Results_Port_Information_Gamma_2_1_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": "Propagation Constant / 1/m"
+  },
+  {
+    "path": "1D Results\\Port Information\\Gamma\\2(2)",
+    "file": "1D_Results_Port_Information_Gamma_2_2_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": "Propagation Constant / 1/m"
+  },
+  {
+    "path": "1D Results\\Port Information\\Wave Impedance\\1(1)",
+    "file": "1D_Results_Port_Information_Wave_Impedance_1_1_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": "Impedance / Ohm"
+  },
+  {
+    "path": "1D Results\\Port Information\\Wave Impedance\\1(2)",
+    "file": "1D_Results_Port_Information_Wave_Impedance_1_2_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": "Impedance / Ohm"
+  },
+  {
+    "path": "1D Results\\Port Information\\Wave Impedance\\2(1)",
+    "file": "1D_Results_Port_Information_Wave_Impedance_2_1_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": "Impedance / Ohm"
+  },
+  {
+    "path": "1D Results\\Port Information\\Wave Impedance\\2(2)",
+    "file": "1D_Results_Port_Information_Wave_Impedance_2_2_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": "Impedance / Ohm"
+  },
+  {
+    "path": "1D Results\\Reference Impedance\\ZRef 1(1)",
+    "file": "1D_Results_Reference_Impedance_ZRef_1_1_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": "Impedance / Ohm"
+  },
+  {
+    "path": "1D Results\\Reference Impedance\\ZRef 1(2)",
+    "file": "1D_Results_Reference_Impedance_ZRef_1_2_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": "Impedance / Ohm"
+  },
+  {
+    "path": "1D Results\\Reference Impedance\\ZRef 2(1)",
+    "file": "1D_Results_Reference_Impedance_ZRef_2_1_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": "Impedance / Ohm"
+  },
+  {
+    "path": "1D Results\\Reference Impedance\\ZRef 2(2)",
+    "file": "1D_Results_Reference_Impedance_ZRef_2_2_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": "Impedance / Ohm"
+  },
+  {
+    "path": "1D Results\\S-Parameters\\S1(1),1(1)",
+    "file": "1D_Results_S-Parameters_S1_1__1_1_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": ""
+  },
+  {
+    "path": "1D Results\\S-Parameters\\S1(2),1(1)",
+    "file": "1D_Results_S-Parameters_S1_2__1_1_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": ""
+  },
+  {
+    "path": "1D Results\\S-Parameters\\S2(1),1(1)",
+    "file": "1D_Results_S-Parameters_S2_1__1_1_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": ""
+  },
+  {
+    "path": "1D Results\\S-Parameters\\S2(2),1(1)",
+    "file": "1D_Results_S-Parameters_S2_2__1_1_.csv",
+    "xlabel": "Frequency / GHz",
+    "ylabel": ""
+  }
+]
