@@ -165,7 +165,7 @@ $Z_{\TE}\approx498.97\ohm$，导波波长约 $39.71\mm$。
 
 \begin{figure}[H]
   \centering\includegraphics[width=0.78\textwidth]{rect_model.png}
-  \caption{CST 矩形波导模型与两端端口。空气区域为长方体，传播方向为 $z$。}
+  \caption{矩形波导模型与两端端口}
   \label{fig:rectmodel}
 \end{figure}
 
@@ -183,16 +183,15 @@ $Z_{\TE}\approx498.97\ohm$，导波波长约 $39.71\mm$。
 \end{equation}
 两式均取波导中部横截面，在传播区域的等距采样点上计算二范数。
 
-\twoplots{rect_port_e1_cst.png}{端口 1 的模式 1电场}
-  {rect_port_h1_cst.png}{端口 1 的模式 1磁场}
-  {CST 导出的矩形波导端口模式场。}
+\twoplots{rect_port_e1_cst.png}{电场}
+  {rect_port_h1_cst.png}{磁场}
+  {矩形波导端口 1 的 $\TE_{10}$ 模式场}
 \twoplots{rect_e_volume_cst.png}{10 GHz 三维电场}
   {rect_h_volume_cst.png}{10 GHz 三维磁场}
-  {CST 导出的矩形波导受激场。复数场的瞬时方向随显示相位变化。}
+  {矩形波导的三维受激场}
 \begin{figure}[H]
   \centering\includegraphics[width=0.94\textwidth]{rect_cross_section.png}
-  \caption{由 CST 复数场数据绘制的中截面电磁场及纵向分量。
-  幅值按各自总场峰值归一化，箭头表示同一相位下的横向场方向。}
+  \caption{矩形波导中截面的电磁场及其纵向分量}
   \label{fig:rectfields}
 \end{figure}
 
@@ -202,8 +201,7 @@ $Z_{\TE}\approx498.97\ohm$，导波波长约 $39.71\mm$。
 \input{results/rect/quantitative.tex}
 \begin{figure}[H]
   \centering\includegraphics[width=\textwidth]{rect_sparameters.png}
-  \caption{矩形波导的 CST S 参数幅度、总功率及透射相位与理论比较。
-  理论与仿真相位采用相同的 $2\pi$ 分支。}
+  \caption{矩形波导的 S 参数、反射与透射功率及透射相位}
   \label{fig:rects}
 \end{figure}
 
@@ -225,7 +223,7 @@ $9.25\mm<R<10.93\mm$。
 
 \begin{figure}[H]
   \centering\includegraphics[width=0.78\textwidth]{circle_model.png}
-  \caption{CST 圆形波导模型。端口窗口为完整圆形截面的外接矩形，圆外为 PEC。}
+  \caption{圆形波导模型与两端端口}
   \label{fig:circlemodel}
 \end{figure}
 
@@ -234,18 +232,18 @@ $9.25\mm<R<10.93\mm$。
 这组正交方向可随求解器选取的极化基一起转动。这两个极化在理想情况下具有相同的截止频率和传播常数。
 图~\ref{fig:circlefields} 给出只激励模式 1 时的截面场，纵向磁场明显，纵向电场接近零，符合 TE 模的特征。
 
-\twoplots{circle_port_e1_cst.png}{模式1电场}
-  {circle_port_e2_cst.png}{模式2电场}
-  {CST 导出的圆形波导两个极化的端口电场。}
-\twoplots{circle_port_h1_cst.png}{模式1磁场}
-  {circle_port_h2_cst.png}{模式2磁场}
-  {CST 导出的圆形波导两个极化的端口磁场。}
+\twoplots{circle_port_e1_cst.png}{模式 1}
+  {circle_port_e2_cst.png}{模式 2}
+  {圆形波导两个正交极化的端口电场}
+\twoplots{circle_port_h1_cst.png}{模式 1}
+  {circle_port_h2_cst.png}{模式 2}
+  {圆形波导两个正交极化的端口磁场}
 \twoplots{circle_e_volume_cst.png}{10 GHz 三维电场}
   {circle_h_volume_cst.png}{10 GHz 三维磁场}
-  {端口 1 的模式 1激励下圆形波导的 CST 三维受激场。}
+  {圆形波导在模式 1 激励下的三维受激场}
 \begin{figure}[H]
   \centering\includegraphics[width=0.94\textwidth]{circle_cross_section.png}
-  \caption{圆形波导中截面的数值场，对应端口 1 的模式 1激励下的三维监视器数据。}
+  \caption{圆形波导中截面的电磁场及其纵向分量}
   \label{fig:circlefields}
 \end{figure}
 
@@ -261,7 +259,7 @@ $9.25\mm<R<10.93\mm$。
 \input{results/circle/quantitative.tex}
 \begin{figure}[H]
   \centering\includegraphics[width=\textwidth]{circle_sparameters.png}
-  \caption{圆形波导各极化通道的 CST S 参数、总反射与总透射功率。}
+  \caption{圆形波导各极化通道的 S 参数与功率平衡}
   \label{fig:circles}
 \end{figure}
 
@@ -286,7 +284,7 @@ TEM 基模有 $k_c=f_c=0$，$\beta=\frac{2\pi f}{c}$；
 
 \begin{figure}[H]
   \centering\includegraphics[width=0.78\textwidth]{coax_model.png}
-  \caption{CST 同轴模型：内导体为 PEC，传播区域为空气环，外导体由背景 PEC 形成。}
+  \caption{同轴线模型与两端端口}
   \label{fig:coaxmodel}
 \end{figure}
 
@@ -301,15 +299,15 @@ TEM 基模有 $k_c=f_c=0$，$\beta=\frac{2\pi f}{c}$；
 \end{equation}
 计算 S 参数时，CST 采用端口模式自身的参考阻抗。工程中已关闭固定 $50\ohm$ 的归一化设置，因此可以将求得的线路阻抗与设计目标独立比较。
 
-\twoplots{coax_port_e1_cst.png}{TEM 端口电场}
-  {coax_port_h1_cst.png}{TEM 端口磁场}
-  {CST 同轴 TEM 端口场。}
+\twoplots{coax_port_e1_cst.png}{电场}
+  {coax_port_h1_cst.png}{磁场}
+  {同轴线端口的 $\TEM$ 模式场}
 \twoplots{coax_e_volume_cst.png}{3 GHz 三维电场}
   {coax_h_volume_cst.png}{3 GHz 三维磁场}
-  {CST 同轴传输线三维受激场。}
+  {同轴线的三维受激场}
 \begin{figure}[H]
   \centering\includegraphics[width=0.94\textwidth]{coax_cross_section.png}
-  \caption{同轴线中截面的径向电场、环向磁场及纵向分量。内导体和外导体区域不参与场统计。}
+  \caption{同轴线中截面的电磁场及其纵向分量}
   \label{fig:coaxfields}
 \end{figure}
 
@@ -317,13 +315,12 @@ TEM 基模有 $k_c=f_c=0$，$\beta=\frac{2\pi f}{c}$；
 \input{results/coax/quantitative.tex}
 \begin{figure}[H]
   \centering\includegraphics[width=\textwidth]{coax_sparameters.png}
-  \caption{同轴线的 CST S 参数、功率关系及透射相位与 TEM 理论比较。}
+  \caption{同轴线的 S 参数、反射与透射功率及透射相位}
   \label{fig:coaxs}
 \end{figure}
 \begin{figure}[H]
   \centering\includegraphics[width=0.95\textwidth]{coax_impedance_profile.png}
-  \caption{CST 在端口计算频率处的线路阻抗、波阻抗与理论参考值，以及中截面场幅值的径向检验。
-  径向曲线由数值场按半径分组平均，理论 $\frac{1}{r}$ 曲线仅匹配一个幅值系数。}
+  \caption{3 GHz 下同轴线的线路阻抗、波阻抗及电磁场幅值的径向分布}
   \label{fig:coaximpedance}
 \end{figure}
 
