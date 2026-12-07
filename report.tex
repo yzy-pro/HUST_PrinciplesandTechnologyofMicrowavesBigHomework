@@ -115,7 +115,7 @@
 
 \subsection{端口与激励设置}
 端口 1 位于 $z=0$，法向朝 $+z$；端口 2 位于 $z=L$，法向朝 $-z$。两端的参考面偏移均为零。
-表~\ref{tab:ports} 给出端口窗口在截面上的范围。圆形和同轴模型的窗口都是外接正方形，金属边界限定了实际传播区域。
+圆形和同轴模型的端口窗口都是外接正方形，实际传播区域由金属边界限定。
 
 \begin{table}[H]
   \centering\small
@@ -174,9 +174,8 @@ $Z_{\TE}\approx498.97\ohm$，导波波长约 $39.71\mm$。
 \begin{equation}
   E_y\propto\sin\!\left(\frac{\pi x}{a}\right),\quad H_z\propto\cos\!\left(\frac{\pi x}{a}\right),\quad E_z=0.
 \end{equation}
-从端口电场图可以看到，电场主要沿 $y$ 方向，在两侧金属壁处为零，在宽边中点最强，沿 $x$ 方向恰好形成一个半波。
-三维受激场也保留了这一截面形状。图~\ref{fig:rectfields} 进一步给出了截面上的纵向分量：$E_z$ 很弱，而 $H_z$ 清晰可见。
-为便于比较，下文按同一方法计算截面上的纵向分量占比：
+端口电场主要沿 $y$ 方向，在两侧金属壁处为零，在宽边中点最强，沿 $x$ 方向形成一个半波。
+波导中部仍呈现相同的场形，$E_z$ 很弱，$H_z$ 明显（图~\ref{fig:rectfields}）。纵向分量占比分别为
 \begin{equation}
   q_E=\frac{\lVert E_z\rVert_2}{\lVert\mathbf E\rVert_2},\qquad
   q_H=\frac{\lVert H_z\rVert_2}{\lVert\mathbf H\rVert_2}.
@@ -231,7 +230,7 @@ $9.25\mm<R<10.93\mm$。
 \end{figure}
 
 \subsection{正交极化与纵向场特征}
-并排观察端口 1 的两幅电场图，可以看到两个模式的电场主方向彼此正交。圆截面具有旋转对称性，
+端口 1 上两个模式的电场主方向彼此正交。圆截面具有旋转对称性，
 这组正交方向可随求解器选取的极化基一起转动。这两个极化在理想情况下具有相同的截止频率和传播常数。
 图~\ref{fig:circlefields} 给出只激励模式 1 时的截面场，纵向磁场明显，纵向电场接近零，符合 TE 模的特征。
 
@@ -259,8 +258,6 @@ $9.25\mm<R<10.93\mm$。
   \label{eq:circlepower}
 \end{align}
 两端选取的极化方向可能不同，即使输入只激励模式 1，透射功率也可能分布在两个输出模式中。
-表~\ref{tab:circlechannels} 将四条曲线在 $10\GHz$ 处的读数列在一起。
-表中功率均以入射功率为单位，由复数散射参数的模平方计算。
 \input{results/circle/quantitative.tex}
 \begin{figure}[H]
   \centering\includegraphics[width=\textwidth]{circle_sparameters.png}
@@ -333,8 +330,7 @@ TEM 基模有 $k_c=f_c=0$，$\beta=\frac{2\pi f}{c}$；
 \section{结果汇总、误差与讨论}
 \subsection{理论与数值结果汇总}
 \input{results/summary_table.tex}
-表~\ref{tab:summary} 采用加密网格的结果。传播常数和阻抗取自端口求解频点，矩形、圆形波导为 $10\GHz$，同轴线为 $3\GHz$。
-相对偏差 $\delta$ 由舍入前的数据计算，正值表示仿真值偏高。
+加密网格下，两种波导的截止频率均略低于理论值，矩形波导低 $0.036\%$，圆形波导低 $0.010\%$。
 
 \subsection{网格与数值误差}
 \input{results/convergence_table.tex}
