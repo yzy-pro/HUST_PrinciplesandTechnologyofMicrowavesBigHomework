@@ -77,7 +77,7 @@ def cross_section(key, info):
              r'$\frac{|E_z|}{\max|E|}$', r'$\frac{|H_z|}{\max|H|}$'],
             ['viridis','viridis','magma','magma']):
         shown = np.where(valid, data, np.nan)
-        plot = ax.pcolormesh(xx, yy, shown, shading='auto', cmap=cmap, vmin=0)
+        plot = ax.pcolormesh(xx, yy, shown, shading='auto', cmap=cmap, vmin=0, vmax=1)
         fig.colorbar(plot, ax=ax, fraction=.045, pad=.025)
         ax.set(title=title, xlabel='x (mm)', ylabel='y (mm)', aspect='equal')
     for ax, v in zip(axes[0], [e, h]):
@@ -150,11 +150,13 @@ def coax_profile(curves, data):
     for ax, token, target in zip(axes[:2], ['Line Impedance','Wave Impedance'],
                                  [ETA/(2*np.pi)*np.log(2.3), ETA]):
         entries = [(k,v) for k,v in curves.items() if f'\\{token}\\' in k]
-        for i,(name,(x,y)) in enumerate(entries):
-            ax.plot(x, y.real, 'o' if len(x)==1 else '-', label=f'端口 {i+1}')
+        for port, (_, (_, impedance)) in enumerate(entries, start=1):
+            ax.plot(port, impedance.real.item(), 'o', color='tab:blue', label='CST' if port == 1 else None)
         ax.axhline(target, color='black', linestyle='--', label='理论')
-        ax.set(xlabel='端口计算频率（GHz）', ylabel='阻抗（Ω）',
-               title={'Line Impedance': '线路阻抗', 'Wave Impedance': '波阻抗'}[token], xlim=(1,5))
+        ax.set(xticks=[1, 2], xticklabels=['端口 1', '端口 2'], ylabel='阻抗（Ω）',
+               title={'Line Impedance': '线路阻抗', 'Wave Impedance': '波阻抗'}[token],
+               xlim=(0.5, 2.5), ylim=(round(target, 2)-0.02, round(target, 2)+0.02))
+        ax.ticklabel_format(axis='y', style='plain', useOffset=False)
         ax.legend(fontsize=8)
     xx,yy,e,h,valid = data
     r = np.sqrt(xx**2+yy**2)
@@ -258,7 +260,7 @@ def render():
              ('同轴传播常数',r'$\mathrm{rad\,m^{-1}}$',2*np.pi*3e9/c,t['beta'])]
     text=r'\begin{table}[H]\centering\small'+'\n'
     text+=r'\caption{理论与最终 CST 端口参数的比较}\label{tab:summary}'+'\n'
-    text+=r'\begin{tabular}{llrrr}\toprule 比较量 & 单位 & 理论值 & CST 值 & 相对偏差（\%）\\\midrule'+'\n'
+    text+=r'\begin{tabular}{llrrr}\toprule 比较量 & 单位 & 理论值 & CST 值 & 相对偏差 $\delta$（\%）\\\midrule'+'\n'
     for label,unit,expected,actual in records:
         decimals = 4 if unit == 'GHz' else 3 if label == '同轴线路阻抗' else 2
         error = 100*(actual/expected-1)
