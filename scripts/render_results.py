@@ -14,7 +14,7 @@ from scipy.special import jnp_zeros, jn_zeros
 ROOT = Path(__file__).resolve().parents[1]
 ETA = physical_constants['characteristic impedance of vacuum'][0]
 FIG = ROOT / 'figures'
-plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10,
+plt.rcParams.update({'font.family': ['SimSun', 'DejaVu Sans'], 'font.size': 10,
                      'axes.spines.top': False, 'axes.spines.right': False,
                      'figure.dpi': 140, 'savefig.dpi': 180})
 
@@ -73,8 +73,8 @@ def cross_section(key, info):
     phase = np.angle(e[..., :2].reshape(-1)[np.argmax(abs(e[..., :2]))])
     for ax, data, title, cmap in zip(axes.flat,
             [norms[0]/emax, norms[1]/hmax, abs(e[..., 2])/emax, abs(h[..., 2])/hmax],
-            [r'$|E|/\max|E|$', r'$|H|/\max|H|$',
-             r'$|E_z|/\max|E|$', r'$|H_z|/\max|H|$'],
+            [r'$\frac{|E|}{\max|E|}$', r'$\frac{|H|}{\max|H|}$',
+             r'$\frac{|E_z|}{\max|E|}$', r'$\frac{|H_z|}{\max|H|}$'],
             ['viridis','viridis','magma','magma']):
         shown = np.where(valid, data, np.nan)
         plot = ax.pcolormesh(xx, yy, shown, shading='auto', cmap=cmap, vmin=0)
@@ -86,7 +86,8 @@ def cross_section(key, info):
         u, v2 = [np.where(valid, real[..., j], np.nan)[::step, ::step] for j in (0,1)]
         ax.quiver(xx[::step, ::step], yy[::step, ::step], u, v2,
                   color='white', alpha=.85, width=.004, pivot='mid')
-    fig.suptitle(f'{key.capitalize()}: CST monitor cross section, z = {z:g} mm')
+    model_name = {'rect': '矩形波导', 'circle': '圆形波导', 'coax': '同轴线'}[key]
+    fig.suptitle(f'{model_name}中截面场分布（z = {z:g} mm）')
     fig.savefig(FIG / f'{key}_cross_section.png')
     plt.close(fig)
     ratios = [float(np.sqrt(np.sum(abs(v[..., 2][valid])**2)/
@@ -105,13 +106,13 @@ def plot_sparameters(key, info, curves):
     for name, (x,y) in sc.items():
         ax = axes[0,0] if name.startswith('S1') else axes[0,1]
         ax.plot(x, 20*np.log10(np.maximum(abs(y), 1e-15)), label=name)
-    for ax, title in zip(axes[0], ['Reflection channels', 'Transmission channels']):
-        ax.set(xlabel='Frequency (GHz)', ylabel='Magnitude (dB)', title=title)
+    for ax, title in zip(axes[0], ['反射通道', '透射通道']):
+        ax.set(xlabel='频率（GHz）', ylabel='幅度（dB）', title=title)
         ax.legend(fontsize=8)
     axes[1,0].plot(f, pr, label=r'$P_R$')
     axes[1,0].plot(f, pt, label=r'$P_T$')
     axes[1,0].plot(f, pr+pt, '--', label=r'$P_R+P_T$')
-    axes[1,0].set(xlabel='Frequency (GHz)', ylabel='Power / incident power', title='All propagating channels')
+    axes[1,0].set(xlabel='频率（GHz）', ylabel='占入射功率的比例', title='反射与透射功率')
     axes[1,0].legend()
     p = info['model']['parameters']
     fc = c/(2*p['a']*.001) if key == 'rect' else jnp_zeros(1,1)[0]*c/(2*np.pi*p['R']*.001) if key == 'circle' else 0
@@ -122,11 +123,11 @@ def plot_sparameters(key, info, curves):
     theory += 2*np.pi*round((phase[len(f)//2]-theory[len(f)//2])/(2*np.pi))
     if key == 'circle':
         axes[1,1].plot(f, (pr+pt-1)*100)
-        axes[1,1].set(xlabel='Frequency (GHz)', ylabel='Power residual (%)', title='Power conservation residual')
+        axes[1,1].set(xlabel='频率（GHz）', ylabel='功率偏差（%）', title='功率和相对入射功率的偏差')
     else:
-        axes[1,1].plot(f, phase*180/np.pi, label='CST unwrapped')
-        axes[1,1].plot(f, theory*180/np.pi, '--', label='Theory')
-        axes[1,1].set(xlabel='Frequency (GHz)', ylabel='Transmission phase (deg)', title='Reference planes at z=0 and L')
+        axes[1,1].plot(f, phase*180/np.pi, label='仿真（连续相位）')
+        axes[1,1].plot(f, theory*180/np.pi, '--', label='理论')
+        axes[1,1].set(xlabel='频率（GHz）', ylabel='透射相位（°）', title='两端口之间的透射相位')
         axes[1,1].legend()
     for ax in axes.flat:
         ax.grid(alpha=.23)
@@ -150,10 +151,10 @@ def coax_profile(curves, data):
                                  [ETA/(2*np.pi)*np.log(2.3), ETA]):
         entries = [(k,v) for k,v in curves.items() if f'\\{token}\\' in k]
         for i,(name,(x,y)) in enumerate(entries):
-            ax.plot(x, y.real, 'o' if len(x)==1 else '-', label=f'Port {i+1}')
-        ax.axhline(target, color='black', linestyle='--', label='Theory')
-        ax.set(xlabel='Port evaluation frequency (GHz)', ylabel='Impedance (ohm)',
-               title=token, xlim=(1,5))
+            ax.plot(x, y.real, 'o' if len(x)==1 else '-', label=f'端口 {i+1}')
+        ax.axhline(target, color='black', linestyle='--', label='理论')
+        ax.set(xlabel='端口计算频率（GHz）', ylabel='阻抗（Ω）',
+               title={'Line Impedance': '线路阻抗', 'Wave Impedance': '波阻抗'}[token], xlim=(1,5))
         ax.legend(fontsize=8)
     xx,yy,e,h,valid = data
     r = np.sqrt(xx**2+yy**2)
@@ -163,8 +164,8 @@ def coax_profile(curves, data):
         vals=np.array([np.mean(n[valid & (abs(r-b)<.045)]) for b in bins])
         vals /= np.nanmax(vals)
         axes[2].plot(bins,vals,'o-',markersize=3,label=label)
-    axes[2].plot(bins,bins[0]/bins,'--',color='black',label='1/r')
-    axes[2].set(xlabel='Radius (mm)',ylabel='Normalized amplitude',title='Radial profile (interior)')
+    axes[2].plot(bins,bins[0]/bins,'--',color='black',label=r'$\frac{1}{r}$')
+    axes[2].set(xlabel='半径（mm）',ylabel='归一化幅值',title='空气环内的径向场分布')
     axes[2].legend(fontsize=8)
     for ax in axes:
         ax.grid(alpha=.23)
@@ -173,12 +174,28 @@ def coax_profile(curves, data):
 
 
 def latex_number(x):
-    if x == 0:
-        return '0'
-    if abs(x) >= .001:
-        return f'{x:.5f}'
-    mantissa,exponent=f'{x:.2e}'.split('e')
+    if x == 0 or abs(x) >= 0.01:
+        return f'{x:.3g}'
+    mantissa, exponent = f'{x:.2e}'.split('e')
     return rf'{mantissa}\times10^{{{int(exponent)}}}'
+
+
+def circle_channels(curves, frequency):
+    rows = [r'\begin{table}[H]', r'  \centering\small',
+            r'  \caption{圆形波导在 $10\GHz$ 的四个散射通道（端口 1、模式 1 入射）}\label{tab:circlechannels}',
+            r'  \begin{tabular}{llrr}', r'    \toprule',
+            r'    传播方向 & 接收模式 & 幅度（dB） & 占入射功率的比例\\', r'    \midrule']
+    for port, direction in [(1, '反射'), (2, '透射')]:
+        for mode in (1, 2):
+            frequencies, values = curve(curves, rf'\S{port}({mode}),1(1)')
+            sample, = np.flatnonzero(np.isclose(frequencies, frequency, rtol=0, atol=1e-6))
+            power = abs(values[sample])**2
+            db = 10*np.log10(power)
+            amplitude = latex_number(db) if abs(db) < 0.01 else f'{db:.1f}'
+            fraction = f'{power:.6f}' if power > 0.99 else latex_number(power)
+            rows.append(rf'    {direction}（端口 {port}） & 模式 {mode} & \({amplitude}\) & \({fraction}\)\\')
+    rows.extend([r'    \bottomrule', r'  \end{tabular}', r'\end{table}'])
+    return '\n'.join(rows)
 
 
 def render():
@@ -195,28 +212,31 @@ def render():
             coax_profile(curves,data)
         p=info['ports'][0]
         s=stats[key]
+        e_ratio = latex_number(s['ez_l2_ratio'])
+        h_ratio = latex_number(s['hz_l2_ratio'])
+        residual = latex_number(s['max_power_residual'])
+        reflection = latex_number(s['max_reflected_power'])
         if key == 'rect':
-            prefix=(rf"CST 端口求解器将基模识别为 TE，截止频率为 ${p['cutoff_ghz']:.6f}\GHz$，"
-                 rf"10 GHz 传播常数为 ${p['beta']:.4f}\,\mathrm{{rad/m}}$，波阻抗为 ${p['wave_impedance_ohm']:.4f}\ohm$。")
+            text = (rf"端口基模的截止频率为 \({p['cutoff_ghz']:.4f}\GHz\)。在 \(10\GHz\) 处，"
+                    rf"传播常数为 \({p['beta']:.2f}\,\mathrm{{rad\,m^{{-1}}}}\)，波阻抗为 \({p['wave_impedance_ohm']:.2f}\ohm\)。"
+                    rf"中截面的 \(q_E={e_ratio}\)，而 \(q_H={h_ratio}\)，磁场中有明显的纵向分量。"
+                    "\n" rf"全频带内，反射功率最高仅占入射功率的 \({reflection}\)，透射功率最低为入射功率的 "
+                    rf"\({100*s['min_transmitted_power']:.2f}\%\)。功率和相对 1 的最大偏差为 \({residual}\)。")
         elif key == 'circle':
-            prefix=(rf"两个 TE 模的截止频率分别为 ${p['cutoff_ghz']:.6f}\GHz$ 和 "
-                   rf"${info['ports'][1]['cutoff_ghz']:.6f}\GHz$，符合简并极化的预期。"
-                   rf"在 10 GHz，两个输出通道的功率占比分别为 "
-                   rf"${latex_number(s['center_transmission_channels'][0])}$ 和 "
-                   rf"${latex_number(s['center_transmission_channels'][1])}$。")
+            split_khz = abs(info['ports'][1]['cutoff_ghz'] - p['cutoff_ghz'])*1e6
+            text = (circle_channels(curves, info['model']['frequency']) + "\n"
+                    rf"两个极化的截止频率都约为 \({p['cutoff_ghz']:.4f}\GHz\)，两者仅相差 \({split_khz:.1f}\,\mathrm{{kHz}}\)。"
+                    rf"在端口 1 的模式 1 激励下，中截面上 \(q_E={e_ratio}\)，\(q_H={h_ratio}\)。"
+                    "\n" rf"在 \(10\GHz\) 处，大部分功率从端口 2 的模式 1 输出。计入模式 2 后，总透射功率为入射功率的 "
+                    rf"\({100*s['center_transmitted_power']:.5f}\%\)。整个频带上，反射功率的最大占比为 \({reflection}\)，"
+                    rf"功率守恒的最大残差 \(\max|P_R+P_T-1|\) 为 \({residual}\)。")
         else:
-            prefix=(rf"CST 将基模识别为 TEM，截止频率返回 $0\,\mathrm{{Hz}}$。"
-                 rf"3 GHz 时线路阻抗为 ${p['line_impedance_ohm']:.4f}\ohm$，"
-                 rf"波阻抗为 ${p['wave_impedance_ohm']:.4f}\ohm$，"
-                 rf"传播常数为 ${p['beta']:.4f}\,\mathrm{{rad/m}}$。")
-        text=prefix+'\n'+rf"全频带共导出 {s['samples']} 个频率采样点，最大总反射功率为 "
-        text+=rf"${latex_number(s['max_reflected_power'])}$（等效 ${s['max_reflection_db']:.2f}\,\mathrm{{dB}}$），"
-        text+=rf"最小总透射功率为 ${s['min_transmitted_power']:.6f}$，"
-        text+=rf"最大功率守恒残差 $\max|P_R+P_T-1|={latex_number(s['max_power_residual'])}$。"+'\n'
-        text+=r"中截面采样点的纵向场均方范数占比分别为 "
-        text+=rf"$\|E_z\|_2/\|\mathbf E\|_2={latex_number(s['ez_l2_ratio'])}$、"
-        text+=rf"$\|H_z\|_2/\|\mathbf H\|_2={latex_number(s['hz_l2_ratio'])}$。"
-        text+=r"纵向场范数由传播区域中截面的等距采样计算，用于模式判别。"
+            text = (rf"端口求解器给出的 TEM 截止频率为零。在 \(3\GHz\) 处，中截面的 \(q_E={e_ratio}\)、\(q_H={h_ratio}\)，"
+                    rf"电场和磁场都几乎完全落在横截面内。此时线路阻抗为 \({p['line_impedance_ohm']:.3f}\ohm\)，"
+                    rf"波阻抗为 \({p['wave_impedance_ohm']:.2f}\ohm\)，分别对应端口电压与电流之比、局部横向电场与磁场之比。"
+                    "\n" rf"在整个扫频范围内，反射功率最多占入射功率的 \({reflection}\)，"
+                    rf"透射功率的最低值约为入射功率的 \({100*s['min_transmitted_power']:.4f}\%\)。"
+                    rf"功率和相对 1 的最大偏差为 \({residual}\)。")
         (base/'quantitative.tex').write_text(text+'\n',encoding='utf-8')
     (ROOT/'results'/'metrics.tex').write_text('% Quantitative results are included per model.\n',encoding='utf-8')
     (ROOT/'results'/'validation.json').write_text(json.dumps(stats,indent=2),encoding='utf-8')
@@ -227,20 +247,23 @@ def render():
       'coax_z':ETA/(2*np.pi)*np.log(2.3)}
     r,q,t=[allinfo[k]['ports'][0] for k in ['rect','circle','coax']]
     records=[('矩形截止频率','GHz',theory['rect_fc'],r['cutoff_ghz']),
-             ('矩形传播常数','rad/m',2*np.pi*10e9/c*np.sqrt(1-(theory['rect_fc']/10)**2),r['beta']),
+             ('矩形传播常数',r'$\mathrm{rad\,m^{-1}}$',2*np.pi*10e9/c*np.sqrt(1-(theory['rect_fc']/10)**2),r['beta']),
              ('矩形波阻抗',r'$\Omega$',ETA/np.sqrt(1-(theory['rect_fc']/10)**2),r['wave_impedance_ohm']),
              ('圆形模式1截止','GHz',theory['circle_fc'],q['cutoff_ghz']),
              ('圆形模式2截止','GHz',theory['circle_fc'],allinfo['circle']['ports'][1]['cutoff_ghz']),
-             ('圆形传播常数','rad/m',2*np.pi*10e9/c*np.sqrt(1-(theory['circle_fc']/10)**2),q['beta']),
+             ('圆形传播常数',r'$\mathrm{rad\,m^{-1}}$',2*np.pi*10e9/c*np.sqrt(1-(theory['circle_fc']/10)**2),q['beta']),
              ('圆形波阻抗',r'$\Omega$',ETA/np.sqrt(1-(theory['circle_fc']/10)**2),q['wave_impedance_ohm']),
              ('同轴线路阻抗',r'$\Omega$',theory['coax_z'],t['line_impedance_ohm']),
              ('同轴波阻抗',r'$\Omega$',ETA,t['wave_impedance_ohm']),
-             ('同轴传播常数','rad/m',2*np.pi*3e9/c,t['beta'])]
+             ('同轴传播常数',r'$\mathrm{rad\,m^{-1}}$',2*np.pi*3e9/c,t['beta'])]
     text=r'\begin{table}[H]\centering\small'+'\n'
     text+=r'\caption{理论与最终 CST 端口参数的比较}\label{tab:summary}'+'\n'
-    text+=r'\begin{tabular}{llrrr}\toprule 比较量 & 单位 & 理论值 & CST 值 & 相对误差（\%）\\\midrule'+'\n'
+    text+=r'\begin{tabular}{llrrr}\toprule 比较量 & 单位 & 理论值 & CST 值 & 相对偏差（\%）\\\midrule'+'\n'
     for label,unit,expected,actual in records:
-        text+=f'{label} & {unit} & {expected:.5f} & {actual:.5f} & {100*(actual/expected-1):+.4f}'+r'\\'+'\n'
+        decimals = 4 if unit == 'GHz' else 3 if label == '同轴线路阻抗' else 2
+        error = 100*(actual/expected-1)
+        deviation = rf'\({error:+.3f}\)' if abs(error) >= 0.001 else r'\(\lvert\delta\rvert<0.001\)'
+        text += f'{label} & {unit} & {expected:.{decimals}f} & {actual:.{decimals}f} & {deviation}' + r'\\' + '\n'
     text+=r'\bottomrule\end{tabular}\end{table}'+'\n'
     (ROOT/'results'/'summary_table.tex').write_text(text,encoding='utf-8')
 
@@ -252,7 +275,10 @@ def render():
                             ('coax',r'同轴 $Z_0$（$\Omega$）','line_impedance_ohm')]:
         fine=allinfo[key]
         coarse=json.loads((ROOT/'results'/key/'coarse_solver_info.json').read_text(encoding='utf-8'))
-        text+=f"{label} & {coarse['mesh_cells']} & {fine['mesh_cells']} & {coarse['ports'][0][metric]:.6f} & {fine['ports'][0][metric]:.6f}"+r'\\'+'\n'
+        cells = [format(level['mesh_cells'], ',').replace(',', r'\,') for level in (coarse, fine)]
+        decimals = 3 if key == 'coax' else 4
+        text += (rf"{label} & \({cells[0]}\) & \({cells[1]}\) & {coarse['ports'][0][metric]:.{decimals}f}"
+                 rf" & {fine['ports'][0][metric]:.{decimals}f}\\" + '\n')
     text+=r'\bottomrule\end{tabular}\end{table}'+'\n'
     (ROOT/'results'/'convergence_table.tex').write_text(text,encoding='utf-8')
     for key in allinfo:

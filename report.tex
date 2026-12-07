@@ -69,14 +69,10 @@
 \pagenumbering{roman}
 
 \begin{abstract}
-  本实验使用 CST Studio Suite 2026，建立空气填充矩形波导、圆形波导和同轴传输线，
-  以理想导体边界和完整截面波导端口构成无耗、均匀的传播模型。
-  通过端口本征场、指定频率三维受激场、复数散射参数和端口阻抗，
-  分析 $\TE_{10}$、双极化 $\TE_{11}$ 及 $\TEM$ 模式的传播特性。
-  使用截止频率、纵向场分量、通道功率守恒及理论阻抗共同验证模式。
-  数值结果与理论值的定量比较见表\ref{tab:summary}；
-  加密网格前后对比用于检验主要端口参数的稳定性。
-  结合模型图、端口模式图、三维场图与截面曲线展示三种结构的传播特性。
+  在 CST Studio Suite 2026 中建立三种空气填充的传输结构，用端口场和三维电磁场辨认传播模式，并用散射参数检验功率守恒。
+  矩形波导在 8--12 GHz 内只传输 $\TE_{10}$ 模。圆形波导在 $10\GHz$ 有两个正交的 $\TE_{11}$ 极化，
+  两者的截止频率仅相差 $5.9\,\mathrm{kHz}$。同轴线在 $3\GHz$ 呈现径向电场和环向磁场。
+  网格加密后，线路阻抗由 $50.395\ohm$ 降至 $49.954\ohm$，与理论值 $49.940\ohm$ 相差约 $0.028\%$。
 \end{abstract}
 \begingroup
   \small
@@ -88,12 +84,9 @@
 
 \section{实验目标与模型设计}
 \subsection{实验目标与分析方法}
-实验目的包括：根据模式传播条件选择横截面尺寸和工作频段；
-掌握参数化建模、边界与端口、场监视器和时域求解流程；
-依据场分量识别模式，解释反射、透射与功率关系；
-区分同轴线的线路阻抗、波阻抗和散射参数参考阻抗。
-各结构均沿 $+z$ 方向传输，在 $z=0$ 输入，在 $z=L$ 输出。
-分析遵循“模式判别—截止与传播参数—S 参数与功率—理论比较”的顺序。
+三个模型都沿 $z$ 轴放置，电磁波从 $z=0$ 处入射，在 $z=L$ 处输出。
+先根据截止频率或目标阻抗选定截面尺寸，再观察端口场形和波导中部的纵向场分量。
+最后比较入射、反射与透射功率，检验场图所反映的传播特性。
 
 \subsection{参数与单模工作条件}
 \begin{table}[H]
@@ -101,7 +94,7 @@
   \caption{基础模型尺寸及求解参数}\label{tab:models}
   \begin{tabular}{llll}
     \toprule
-    模型 & 几何尺寸（mm） & 扫频范围 & E/H 场监视频率\\
+    模型 & 几何尺寸（mm） & 扫频范围 & 场监视频率\\
     \midrule
     矩形波导 & $a=22.86,\ b=10.16,\ L=60$ & 8--12 GHz & 10 GHz\\
     圆形波导 & $R=10,\ L=40$ & 9.5--10.5 GHz & 10 GHz\\
@@ -109,64 +102,48 @@
     \bottomrule
   \end{tabular}
 \end{table}
-理论计算采用 $c=299\,792\,458\,\mathrm{m/s}$、
-$\eta_0\approx376.7303\ohm$，介质相对介电常数和磁导率均为 1。
-所有长度均指传播区域的内尺寸；同轴线的 $r_o$ 是外导体内半径。
-模型长度用于累积传播相位，不改变均匀截面的截止条件。
+表中给出的是传播区域的内尺寸。同轴线的 $r_o$ 为外导体内半径。长度 $L$ 决定两端之间积累的传播相位，
+三种结构的截止条件则由截面决定。理论计算采用真空光速（$c\approx2.998\times10^8\,\mathrm{m\,s^{-1}}$）。
+空气的相对介电常数和相对磁导率均取 1，波阻抗为 $\eta_0\approx376.73\ohm$。
 
 \section{公共建模与求解流程}
-\subsection{材料、边界与几何检查}
-长度、频率和时间单位分别设置为 mm、GHz、ns，求解类型为 HF Time Domain。
-矩形波导采用 Vacuum 长方体，范围为
-$0\le x\le a,\ 0\le y\le b,\ 0\le z\le L$。
-圆形波导采用沿 z 轴的 Vacuum 圆柱。
-同轴线采用 $r_i<r<r_o$ 的 Vacuum 空气环和贯穿全长的 PEC 内导体。
-三个模型的背景均为 PEC，六面边界均设为 Electric，额外空间为 0。
-四周导体约束横向场，两个端面由波导端口吸收与激励。
-
-同轴内外导体在几何上分离，二者之间为空气环，外导体由背景 PEC 表示。
+\subsection{材料与边界}
+在 CST 中选择高频时域求解器，长度、频率和时间单位分别设为 mm、GHz 和 ns。
+矩形波导的空气区域是长方体，圆形波导的空气区域是圆柱。两者的材料均设为 Vacuum，四周的 PEC 背景形成金属壁。
+同轴线在 $r<r_i$ 处另建一根贯穿全长的 PEC 内导体，电磁场分布在内、外导体之间的空气环内。
+三个模型的六面边界均设为 Electric，额外空间取零，两端设置波导端口。
 
 \subsection{端口与激励设置}
-两个端口均覆盖完整传播截面。端口1位于 $z=0$，方向为 $+z$；
-端口2位于 $z=L$，方向为 $-z$，参考面偏移均为 $0\mm$。
-矩形端口覆盖 $[0,a]\times[0,b]$；
-圆形端口窗口覆盖 $[-R,R]^2$，其中圆柱以外区域由 PEC 限制；
-同轴端口窗口覆盖 $[-r_o,r_o]^2$，实际传播区域为空气环。
+端口 1 位于 $z=0$，法向朝 $+z$；端口 2 位于 $z=L$，法向朝 $-z$。两端的参考面偏移均为零。
+表~\ref{tab:ports} 给出端口窗口在截面上的范围。圆形和同轴模型的窗口都是外接正方形，金属边界限定了实际传播区域。
 
 \begin{table}[H]
-  \centering
-  \caption{端口模式数与实际激励}\label{tab:ports}
-  \begin{tabular}{llll}
+  \centering\small
+  \caption{三个模型的端口窗口与模式设置。激励均来自端口 1 的模式 1。}\label{tab:ports}
+  \begin{tabular}{llcl}
     \toprule
-    结构 & 每端计算模式数 & 激励 & 端口定义的附加要求\\
+    结构 & 端口窗口 & 每端模式数 & 设置要点\\
     \midrule
-    矩形 & 1 & Port 1 / Mode 1 & 覆盖完整矩形截面\\
-    圆形 & 2 & Port 1 / Mode 1 & 保留两个正交极化通道\\
-    同轴 & 1 & Port 1 / Mode 1 & 内导体到外导体的径向积分线\\
+    矩形波导 & $[0,a]\times[0,b]$ & 1 & 窗口覆盖整个空气截面\\
+    圆形波导 & $[-R,R]^2$ & 2 & 两端均保留两个正交极化\\
+    同轴线 & $[-r_o,r_o]^2$ & 1 & 两端电压积分线均由内导体指向外导体\\
     \bottomrule
   \end{tabular}
 \end{table}
-同轴线两个端口的积分线分别从 $(r_i,0,0)$ 指向 $(r_o,0,0)$、
-从 $(r_i,0,L)$ 指向 $(r_o,0,L)$，保持相同的内到外方向，
-用于电压、线路阻抗及模式相位校准。
-端口计算模式数表示可用通道数，不表示同时注入所有模式。
+同轴端口的积分线沿 $+x$ 方向，由 $x=r_i$ 延伸至 $x=r_o$，两端均取 $y=0$。
+这样定义的电压取向在两个端口一致，可用于提取线路阻抗。
 
 \subsection{监视器、网格与停止条件}
-每个工程建立 Volume 类型的 E-field、H-field 频域监视器，
-记录频率见表\ref{tab:models}，不限制在某个二维面。
-扫频范围决定 S 参数横轴，监视频率决定保存的三维场频点。
-求解使用六面体 PBA 网格，输入端口1模式1，停止精度为 $-40\,\mathrm{dB}$，
-关闭“仅计算端口模式”和固定 $50\ohm$ 归一化。
-最终复算使用每波长网格步数 30；模型尺寸网格步数，矩形和圆形为 30，
-同轴线为 240，以解析较窄的环形间隙，
-并保留自动端口网格调整。实际网格单元数及加密对比见表\ref{tab:mesh}。
+三个工程均采用六面体 PBA 网格。电场和磁场监视器设为 Volume，按表~\ref{tab:models} 的频率保存整个模型的三维场，
+S 参数则覆盖各自的扫频范围，每个频带取 1001 个频点。求解时保留端口自身的参考阻抗。
+三个工程的剩余能量均降至 $-40\,\mathrm{dB}$ 的停止阈值。
 
-三个工程均达到 $-40\,\mathrm{dB}$ 稳态能量停止条件，得到 S 参数、端口本征场及指定频率的 E/H 场。
-时域停止条件用于控制截断误差，空间离散误差通过网格加密对比分析。
+加密网格时，每波长的网格步数均取 30，并保留端口网格自动调整。按模型尺寸划分的步数在矩形和圆形波导中取 30，
+在同轴线中取 240，以便分辨仅 $1.3\mm$ 宽的空气间隙。两级网格的计算结果见表~\ref{tab:mesh}。
 
 \section{矩形波导：$\TE_{10}$ 模}
 \subsection{截止条件与理论参数}
-空气矩形波导截止频率为
+空气填充的矩形波导中，横截面尺寸 $a$、$b$ 决定模式的截止频率
 \begin{equation}
   f_{c,mn}=\frac{c}{2}\sqrt{\left(\frac{m}{a}\right)^2+
                     \left(\frac{n}{b}\right)^2}.
@@ -174,35 +151,41 @@ $0\le x\le a,\ 0\le y\le b,\ 0\le z\le L$。
 \end{equation}
 为使 8--12 GHz 内只有 $\TE_{10}$ 传播，应满足
 $f_{c,10}<8\GHz$、$f_{c,20}>12\GHz$、$f_{c,01}>12\GHz$，
-因此 $18.737<a<24.983\mm$，且 $b<12.491\mm$。
+因此 $18.74\mm<a<24.98\mm$，且 $b<12.49\mm$。
 选用标准 WR-90 内尺寸后，三个截止频率分别约为
 6.557、13.114 和 14.754 GHz，故本频带满足单模条件。
 传播常数和 TE 波阻抗分别为
 \begin{equation}
   \beta=\frac{2\pi f}{c}\sqrt{1-\left(\frac{f_c}{f}\right)^2},\qquad
-  Z_{\TE}=\frac{\eta_0}{\sqrt{1-(f_c/f)^2}}.
+  Z_{\TE}=\frac{\eta_0}{\sqrt{1-\left(\frac{f_c}{f}\right)^2}}.
   \label{eq:tepropagation}
 \end{equation}
-在 $10\GHz$，理论 $\beta\approx158.24\,\mathrm{rad/m}$、
+在 $10\GHz$，理论 $\beta\approx158.24\,\mathrm{rad\,m^{-1}}$、
 $Z_{\TE}\approx498.97\ohm$，导波波长约 $39.71\mm$。
 
 \begin{figure}[H]
   \centering\includegraphics[width=0.78\textwidth]{rect_model.png}
-  \caption{CST 矩形波导模型与两端端口。空气区域为长方体，传播方向为 z。}
+  \caption{CST 矩形波导模型与两端端口。空气区域为长方体，传播方向为 $z$。}
   \label{fig:rectmodel}
 \end{figure}
 
 \subsection{端口模式与受激场判别}
-传播方向为 z 时，$\TE_{10}$ 的典型场分量满足
+传播方向为 $z$ 时，$\TE_{10}$ 的典型场分量满足
 \begin{equation}
-  E_y\propto\sin(\pi x/a),\quad H_z\propto\cos(\pi x/a),\quad E_z=0.
+  E_y\propto\sin\!\left(\frac{\pi x}{a}\right),\quad H_z\propto\cos\!\left(\frac{\pi x}{a}\right),\quad E_z=0.
 \end{equation}
-电场方向主要沿 y，沿宽边 x 呈一个半波，沿窄边无内部节点。
-纵向磁场在截面上不恒为零，因此判别 TE 模必须同时检查 E 和 H 的纵向分量。
-端口场表示截面本征模式；三维监视器场则包含实际端口激励后的传播相位。
+从端口电场图可以看到，电场主要沿 $y$ 方向，在两侧金属壁处为零，在宽边中点最强，沿 $x$ 方向恰好形成一个半波。
+三维受激场也保留了这一截面形状。图~\ref{fig:rectfields} 进一步给出了截面上的纵向分量：$E_z$ 很弱，而 $H_z$ 清晰可见。
+为便于比较，下文按同一方法计算截面上的纵向分量占比：
+\begin{equation}
+  q_E=\frac{\lVert E_z\rVert_2}{\lVert\mathbf E\rVert_2},\qquad
+  q_H=\frac{\lVert H_z\rVert_2}{\lVert\mathbf H\rVert_2}.
+  \label{eq:fieldratios}
+\end{equation}
+两式均取波导中部横截面，在传播区域的等距采样点上计算二范数。
 
-\twoplots{rect_port_e1_cst.png}{端口1模式1电场}
-  {rect_port_h1_cst.png}{端口1模式1磁场}
+\twoplots{rect_port_e1_cst.png}{端口 1 的模式 1电场}
+  {rect_port_h1_cst.png}{端口 1 的模式 1磁场}
   {CST 导出的矩形波导端口模式场。}
 \twoplots{rect_e_volume_cst.png}{10 GHz 三维电场}
   {rect_h_volume_cst.png}{10 GHz 三维磁场}
@@ -210,15 +193,13 @@ $Z_{\TE}\approx498.97\ohm$，导波波长约 $39.71\mm$。
 \begin{figure}[H]
   \centering\includegraphics[width=0.94\textwidth]{rect_cross_section.png}
   \caption{由 CST 复数场数据绘制的中截面电磁场及纵向分量。
-  幅值按各自总场峰值归一化，箭头表示截面内的一个选定相位。}
+  幅值按各自总场峰值归一化，箭头表示同一相位下的横向场方向。}
   \label{fig:rectfields}
 \end{figure}
 
 \subsection{传输曲线与定量比较}
-采用模式功率归一化的复数 S 参数，反射和透射功率分别为
-$P_R=|S_{11}|^2$、$P_T=|S_{21}|^2$。
-理想均匀无耗结构应有 $P_R+P_T\approx1$，
-而传输相位近似为 $-\beta L$，以实际端口模式相位约定为准。
+以入射功率为单位，端口 1 的反射功率为 $P_R=|S_{11}|^2$，端口 2 的透射功率为 $P_T=|S_{21}|^2$。
+理想无耗波导满足 $P_R+P_T=1$。两端相距 $L$，对应的理论透射相位为 $-\beta L$。
 \input{results/rect/quantitative.tex}
 \begin{figure}[H]
   \centering\includegraphics[width=\textwidth]{rect_sparameters.png}
@@ -238,10 +219,10 @@ $P_R=|S_{11}|^2$、$P_T=|S_{21}|^2$。
 \end{equation}
 取 $x'_{11}=1.84118$、$x_{01}=2.40483$。
 要求整个 9.5--10.5 GHz 内仅 $\TE_{11}$ 模式族传播，得到
-$9.247<R<10.928\mm$。
+$9.25\mm<R<10.93\mm$。
 取 $R=10\mm$ 时，$\TE_{11}$ 截止约为 $8.785\GHz$，
 下一模式 $\TM_{01}$ 截止约为 $11.474\GHz$。
-此处“仅一个模式族”仍允许两个简并极化同时作为独立传播通道存在。
+这段频带内的两个传播通道都属于 $\TE_{11}$ 模式族，对应两个正交极化。
 
 \begin{figure}[H]
   \centering\includegraphics[width=0.78\textwidth]{circle_model.png}
@@ -250,11 +231,9 @@ $9.247<R<10.928\mm$。
 \end{figure}
 
 \subsection{正交极化与纵向场特征}
-分别读取端口1的 e1/e2、h1/h2。
-理想圆截面的旋转对称性使两个 $\TE_{11}$ 极化具有相同的截止频率和传播常数。
-本征求解器可以选择一组旋转后的正交基，因而模式1不必固定对应全局 x 或 y 方向。
-两个模式均应满足 $E_z\approx0$、$H_z$ 不恒为零，
-这与具有明显纵向电场的 $\TM_{01}$ 不同。
+并排观察端口 1 的两幅电场图，可以看到两个模式的电场主方向彼此正交。圆截面具有旋转对称性，
+这组正交方向可随求解器选取的极化基一起转动。这两个极化在理想情况下具有相同的截止频率和传播常数。
+图~\ref{fig:circlefields} 给出只激励模式 1 时的截面场，纵向磁场明显，纵向电场接近零，符合 TE 模的特征。
 
 \twoplots{circle_port_e1_cst.png}{模式1电场}
   {circle_port_e2_cst.png}{模式2电场}
@@ -264,25 +243,24 @@ $9.247<R<10.928\mm$。
   {CST 导出的圆形波导两个极化的端口磁场。}
 \twoplots{circle_e_volume_cst.png}{10 GHz 三维电场}
   {circle_h_volume_cst.png}{10 GHz 三维磁场}
-  {端口1模式1激励下圆形波导的 CST 三维受激场。}
+  {端口 1 的模式 1激励下圆形波导的 CST 三维受激场。}
 \begin{figure}[H]
   \centering\includegraphics[width=0.94\textwidth]{circle_cross_section.png}
-  \caption{圆形波导中截面的数值场，对应端口1模式1激励下的三维监视器数据。}
+  \caption{圆形波导中截面的数值场，对应端口 1 的模式 1激励下的三维监视器数据。}
   \label{fig:circlefields}
 \end{figure}
 
 \subsection{多通道 S 参数与功率}
-定义 $S_{(p,m),(q,n)}$ 表示从端口 q 模式 n 输入到端口 p 模式 m 输出。
+用 $S_{(p,m),(q,n)}$ 表示从端口 $q$ 的模式 $n$ 入射、由端口 $p$ 的模式 $m$ 输出。
 本实验仅激励 $(1,1)$，应统计所有传播输出通道：
 \begin{align}
   P_T&=|S_{(2,1),(1,1)}|^2+|S_{(2,2),(1,1)}|^2,\\
   P_R&=|S_{(1,1),(1,1)}|^2+|S_{(1,2),(1,1)}|^2.
   \label{eq:circlepower}
 \end{align}
-由于两端极化基可以旋转，单个同编号模式的 $S_{21}$
-可能不足以代表全部透射；应以两个输出通道合计的功率评价传输。
-dB 幅值 $s_{\mathrm{dB}}=20\log_{10}|S|$ 对应功率 $10^{s_{\mathrm{dB}}/10}$，
-不能直接将两条 dB 曲线相加。
+两端选取的极化方向可能不同，即使输入只激励模式 1，透射功率也可能分布在两个输出模式中。
+表~\ref{tab:circlechannels} 将四条曲线在 $10\GHz$ 处的读数列在一起。
+表中功率均以入射功率为单位，由复数散射参数的模平方计算。
 \input{results/circle/quantitative.tex}
 \begin{figure}[H]
   \centering\includegraphics[width=\textwidth]{circle_sparameters.png}
@@ -294,7 +272,7 @@ dB 幅值 $s_{\mathrm{dB}}=20\log_{10}|S|$ 对应功率 $10^{s_{\mathrm{dB}}/10}
 \subsection{结构设计与 TEM 理论}
 空气同轴线的理想 TEM 场为
 \begin{equation}
-  E_r=\frac{V}{r\ln(r_o/r_i)},\qquad
+  E_r=\frac{V}{r\ln\!\left(\frac{r_o}{r_i}\right)},\qquad
   H_\varphi=\frac{I}{2\pi r},\qquad E_z=H_z=0.
   \label{eq:coaxfield}
 \end{equation}
@@ -304,10 +282,10 @@ dB 幅值 $s_{\mathrm{dB}}=20\log_{10}|S|$ 对应功率 $10^{s_{\mathrm{dB}}/10}
   \approx60\ln\frac{r_o}{r_i}\ohm.
   \label{eq:coaximpedance}
 \end{equation}
-目标 $Z_0\approx50\ohm$ 对应 $r_o/r_i\approx2.301$。
-取 $r_i=1\mm$、$r_o=2.3\mm$，精确系数计算约为 $49.94\ohm$。
-TEM 基模有 $k_c=f_c=0$，$\beta=2\pi f/c$；
-同轴线高次 TE/TM 模具有各自的截止频率。
+目标 $Z_0\approx50\ohm$ 对应 $\frac{r_o}{r_i}\approx2.30$。
+取 $r_i=1\mm$、$r_o=2.3\mm$，代入式~\eqref{eq:coaximpedance} 得 $49.94\ohm$。
+TEM 基模有 $k_c=f_c=0$，$\beta=\frac{2\pi f}{c}$；
+同轴线高次 TE 模和 TM 模则各有截止频率。
 
 \begin{figure}[H]
   \centering\includegraphics[width=0.78\textwidth]{coax_model.png}
@@ -316,16 +294,15 @@ TEM 基模有 $k_c=f_c=0$，$\beta=2\pi f/c$；
 \end{figure}
 
 \subsection{场分布与两种物理阻抗}
-端口本征场与 $3\GHz$ 受激场应呈径向电场、环向磁场，
-两者幅值近似按 $1/r$ 变化。
+从端口场和 $3\GHz$ 受激场可以看到，电场沿径向，磁场绕内导体成环，
+两者幅值近似按 $\frac{1}{r}$ 变化。
 线路阻抗为跨导体积分得到的电压与环路电流之比，
 波阻抗为同一点横向电场与磁场之比；二者分别满足
 \begin{equation}
-  Z_{\mathrm{line}}=V/I\approx49.94\ohm,\qquad
-  Z_{\mathrm{wave}}=E_r/H_\varphi=\eta_0\approx376.73\ohm.
+  Z_{\mathrm{line}}=\frac{V}{I}\approx49.94\ohm,\qquad
+  Z_{\mathrm{wave}}=\frac{E_r}{H_\varphi}=\eta_0\approx376.73\ohm.
 \end{equation}
-散射参数参考阻抗用于定义入射与反射波，属于另一项设置。
-本实验关闭固定 $50\ohm$ 归一化，采用端口模式自身的参考阻抗，线路阻抗由电压与电流积分提取。
+计算 S 参数时，CST 采用端口模式自身的参考阻抗。工程中已关闭固定 $50\ohm$ 的归一化设置，因此可以将求得的线路阻抗与设计目标独立比较。
 
 \twoplots{coax_port_e1_cst.png}{TEM 端口电场}
   {coax_port_h1_cst.png}{TEM 端口磁场}
@@ -349,49 +326,43 @@ TEM 基模有 $k_c=f_c=0$，$\beta=2\pi f/c$；
 \begin{figure}[H]
   \centering\includegraphics[width=0.95\textwidth]{coax_impedance_profile.png}
   \caption{CST 在端口计算频率处的线路阻抗、波阻抗与理论参考值，以及中截面场幅值的径向检验。
-  径向曲线由数值场按半径分组平均，理论 $1/r$ 曲线仅匹配一个幅值系数。}
+  径向曲线由数值场按半径分组平均，理论 $\frac{1}{r}$ 曲线仅匹配一个幅值系数。}
   \label{fig:coaximpedance}
 \end{figure}
 
 \section{结果汇总、误差与讨论}
 \subsection{理论与数值结果汇总}
 \input{results/summary_table.tex}
-表中仿真值来自最终工程的端口求解结果。
-截止与波阻抗等参数的比较频率，矩形、圆形为 $10\GHz$，同轴为 $3\GHz$。
-矩形和圆形波导比较 TE 波阻抗，同轴线比较线路阻抗与波阻抗。
+表~\ref{tab:summary} 采用加密网格的结果。传播常数和阻抗取自端口求解频点，矩形、圆形波导为 $10\GHz$，同轴线为 $3\GHz$。
+相对偏差 $\delta$ 由舍入前的数据计算，正值表示仿真值偏高。
 
 \subsection{网格与数值误差}
 \input{results/convergence_table.tex}
-加密网格主要用于减小曲面边界、场导数和模式阻抗的空间离散误差。
-矩形边界与坐标网格对齐，圆形及同轴的曲壁通过 PBA 近似。
-同轴线的空气间隙仅 $1.3\mm$，线路阻抗对截面采样更敏感，
-因此同时按波长与模型尺寸加密比只控制每波长步数更有意义。
-网格加密后三种结构的主要端口参数均进一步接近理论值。
+网格加密后，两种波导的截止频率都向理论值靠近。变化最明显的是同轴线：线路阻抗与理论值的差从约
+$0.45\ohm$ 缩小到 $0.014\ohm$。同轴线的电场在内导体附近最强，空气间隙又窄，细化径向网格能够更好地分辨这段间隙中的电场变化。
 
-反射不完全为零、总功率与 1 的小偏差可能来自端口离散、
-有限时长傅里叶变换和传播相位离散。
-本实验的 PEC/Vacuum 均匀结构中材料损耗为零，透射曲线接近 $0\,\mathrm{dB}$，与无耗传输理论一致。
+三个模型都采用理想导体和无耗介质。扫频曲线中反射很弱，透射功率接近入射功率。
+反射与透射功率之和与 1 的微小偏差反映了端口离散和有限时长采样等数值误差。
 
 \subsection{三种传输结构的比较与结论}
 \begin{table}[H]
   \centering\small
   \caption{三种基础传输模式的物理比较}\label{tab:comparison}
-  \begin{tabular}{p{2.0cm}p{3.1cm}p{3.1cm}p{4.6cm}}
+  \begin{tabular}{l>{\raggedright\arraybackslash}p{3.4cm}p{3.0cm}p{4.6cm}}
     \toprule
     模式 & 尺寸设计依据 & 纵向场特征 & 本实验关键结论\\
     \midrule
-    矩形 $\TE_{10}$ & $c/(2a)$ 及相邻高次模截止 & $E_z\approx0$，$H_z$ 不恒为零 &
-      8--12 GHz 内单模；TE 波阻抗随频率变化\\
+    矩形 $\TE_{10}$ & $\dfrac{c}{2a}$ 及相邻高次模截止 & $E_z\approx0$，$H_z$ 不恒为零 &
+      8--12 GHz 内单模，TE 波阻抗随频率升高而下降\\
     圆形 $\TE_{11}$ & 贝塞尔函数导数零点 & $E_z\approx0$，$H_z$ 不恒为零 &
-      两个简并极化；统计所有输出模式的功率\\
-    同轴 $\TEM$ & $\eta_0\ln(r_o/r_i)/(2\pi)$ & $E_z\approx H_z\approx0$ &
-      基模无截止；线路阻抗与波阻抗含义不同\\
+      同一模式族有两个极化，透射功率取两个输出通道之和\\
+    同轴 $\TEM$ & $\dfrac{\eta_0}{2\pi}\ln\dfrac{r_o}{r_i}$ & $E_z\approx H_z\approx0$ &
+      基模无截止，本例的线路阻抗约为 $50\ohm$\\
     \bottomrule
   \end{tabular}
 \end{table}
-本实验将尺寸设计、模式判别、端口通道和受激传播联系起来。
-模式判别采用纵向场与截止参数，传输评价采用各传播通道的功率与阻抗，
-三种结构的数值结果与理论分析一致。
+两种空心波导都有纵向磁场。矩形波导的宽边选定了基模的电场方向，圆形波导的旋转对称性则允许两个等价的极化方向。
+同轴线多了一根内导体，内、外导体间可以建立电压，因此即使频率低于两种空心波导的截止频率，它仍能传输 TEM 模。
 
 % \begin{thebibliography}{9}
 %   \bibitem{guide} 华中科技大学光学与电子信息学院.
