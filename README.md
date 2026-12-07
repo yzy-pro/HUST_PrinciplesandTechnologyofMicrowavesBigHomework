@@ -34,10 +34,13 @@ xelatex -interaction=nonstopmode -halt-on-error report.tex
 xelatex -interaction=nonstopmode -halt-on-error report.tex
 ```
 
-本次使用 Tectonic 0.17.0（XeTeX 引擎）编译。当前机器的便携编译器位于临时目录，可运行：
+当前 VS Code 工作区已在 `.vscode/settings.json` 中配置 Tectonic（XeTeX 引擎）为默认编译工具，根文件为 `report.tex`。当前机器已将 Tectonic 0.17.0 放在用户 PATH 中的 `%USERPROFILE%\.local\bin\tectonic.exe`，也可在项目根目录运行：
 
 ```powershell
-& "$env:TEMP\cst-report-tectonic\tectonic.exe" report.tex
+$env:FONTCONFIG_FILE = "$PWD/.vscode/fonts.conf"
+tectonic --synctex --keep-logs report.tex
 ```
 
-报告使用 Windows 宋体、黑体和楷体。
+Tectonic 会自动执行所需轮次以解析交叉引用，无需手动运行两遍。报告使用 Windows 宋体、黑体和楷体。
+
+在 VS Code 中先点击 `report.tex` 标签页，再按 `Ctrl+Alt+B` 编译；按 `Ctrl+Alt+V` 打开 PDF 预览。手动选择编译配方时使用 `Tectonic (XeTeX)`。LaTeX Workshop 不接受从输出日志等非 LaTeX 标签页发起的普通编译命令；若提示找不到根文件，切回 `report.tex` 后重新编译。

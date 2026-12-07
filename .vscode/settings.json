@@ -1,0 +1,29 @@
+{
+  "latex-workshop.latex.search.rootFiles.include": [
+    "report.tex"
+  ],
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "Tectonic (XeTeX)",
+      "tools": ["tectonic"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "tectonic",
+      "command": "tectonic",
+      "env": {
+        "FONTCONFIG_FILE": "%WORKSPACE_FOLDER%/.vscode/fonts.conf"
+      },
+      "args": [
+        "--synctex",
+        "--keep-logs",
+        "--outdir", "%OUTDIR%",
+        "%DOC_EXT%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.outDir": "%DIR%",
+  "latex-workshop.view.pdf.viewer": "tab"
+}
